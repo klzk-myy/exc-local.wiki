@@ -6,6 +6,15 @@
 - [Current Status](Current-Status)
 - [Glossary](Glossary)
 
+**User Manual**
+- [Manual Home](User-Manual)
+- [Getting Started](User-Manual-Getting-Started)
+- [Account Security](User-Manual-Security)
+- [Funding](User-Manual-Funding)
+- [Trading](User-Manual-Trading)
+- [Advanced Trading](User-Manual-Advanced-Trading)
+- [Reports & Support](User-Manual-Reports)
+
 **Architecture**
 - [Architecture](Architecture)
 - [Technology Stack](Technology-Stack)

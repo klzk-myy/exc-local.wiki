@@ -25,6 +25,15 @@ A **Tier-1 institutional Foreign Exchange (FX) exchange**: spot, forwards, swaps
 - [Technology Stack](Technology-Stack) — choices and rationale
 - [Canonical Values](Canonical-Values) — do-not-drift constants
 
+**User Manual** (for platform users)
+- [User Manual](User-Manual) — manual home, trading hours, degradation modes, settlement
+- [Getting Started](User-Manual-Getting-Started) — registration, KYC tiers, first steps
+- [Account Security](User-Manual-Security) — 2FA, passkeys, anti-phishing, emergency freeze
+- [Funding Your Account](User-Manual-Funding) — deposits, withdrawals, rails, allowlists
+- [Trading](User-Manual-Trading) — UI, order types, positions, margin
+- [Advanced Trading](User-Manual-Advanced-Trading) — algos, brackets, grid bots, copy trading, API/FIX
+- [Reports & Support](User-Manual-Reports) — statements, tax, solvency proof, tickets
+
 **Systems**
 - [Matching Engine](Matching-Engine) — C++ core, order book, WAL, recovery
 - [IPC and Data Flow](IPC-and-Data-Flow) — Aeron, JetStream, order lifecycle
