@@ -1,1 +1,49 @@
-# Test
+# FOREX Exchange System Suite — Wiki
+
+A **Tier-1 institutional Foreign Exchange (FX) exchange**: spot, forwards, swaps, NDFs, and options across fiat currency pairs. Central Limit Order Book with **firm liquidity only** — no RFQ/RFS/last-look (FX Global Code Principle 17).
+
+**Repository:** [klzk-myy/exc-local](https://github.com/klzk-myy/exc-local)
+
+## Status at a glance (2026-10-01)
+
+| Dimension | State |
+|---|---|
+| Phases | 30 planned (24 core + 6 buffer) — **all implemented** |
+| Code | C++17/20 core · Go 1.23 services · React 18 frontend |
+| Spec checkpoints | 542 checkpoints across 479 tasks — **all bound** (0 pending stubs) |
+| §24 acceptance criteria | 419 criteria, 100% mapped in traceability matrix |
+| Migrations | 206 PostgreSQL migration pairs |
+| CI | Fully green hosted pipeline (10/10 CI + 5/5 security jobs) |
+| Open items | 4 env-bound gates: 72h soak @50k/s (needs benchmark host), 75k/s×4h staging (needs staging cluster) |
+
+## Navigation
+
+**Fundamentals**
+- [Project Overview](Project-Overview) — domain, scope, non-goals
+- [Current Status](Current-Status) — implementation state and open gates
+- [Architecture](Architecture) — topology, components, deployment
+- [Technology Stack](Technology-Stack) — choices and rationale
+- [Canonical Values](Canonical-Values) — do-not-drift constants
+
+**Systems**
+- [Matching Engine](Matching-Engine) — C++ core, order book, WAL, recovery
+- [IPC and Data Flow](IPC-and-Data-Flow) — Aeron, JetStream, order lifecycle
+- [API Gateway](API-Gateway) — REST/WS, auth, idempotency, rate limits
+- [Market Data](Market-Data) — L2/L3, OHLCV, SBE multicast
+- [Risk and Liquidation](Risk-and-Liquidation) — margin, auction, ADL
+- [Price Oracle](Price-Oracle) — mark/index price, staleness gates
+- [Funding and Settlement](Funding-and-Settlement) — banking rails, CLS PvP
+- [Derivatives](Derivatives) — forwards, swaps, NDFs, options
+- [FIX Gateway](FIX-Gateway) — FIX 4.4/5.0 SP2, FIXS, SBE, drop copy
+
+**Operations**
+- [Degradation and Resilience](Degradation-and-Resilience) — modes, circuit breaker, L0–L3 errors
+- [Database and Persistence](Database-and-Persistence) — PG/CH/Redis/S3, retention
+- [Security](Security) — auth, RBAC, encryption, audit chain
+- [Compliance](Compliance) — MiFID II, EMIR, Dodd-Frank, FinCEN, GDPR
+- [Operations and Deployment](Operations-and-Deployment) — bare metal, K8s, DR, incidents
+
+**Process**
+- [Testing and Validation](Testing-and-Validation) — spec harness, soak, chaos, gates
+- [Implementation Phases](Implementation-Phases) — the 30-phase plan
+- [Glossary](Glossary) — FX and platform terminology

@@ -1,0 +1,46 @@
+# Current Status
+
+*As of 2026-10-01. Ground truth: [`CHANGELOG.md`](https://github.com/klzk-myy/exc-local/blob/master/CHANGELOG.md) (append-only execution log).*
+
+## Implementation state
+
+All **30 phases** (24 core + 6 buffer) are implemented. The repository contains:
+
+- **`core/`** — C++17/20 matching engine: order book, WAL, snapshots, Aeron IPC, ModeManager, leader election, recovery ladder
+- **`services/`** — Go 1.23 microservices: gateway, marketdata, oracle, risk, fix, compliance, wal-recovery, tools
+- **`frontend/`** — React 18 + TypeScript trading UI (Vite, Playwright e2e)
+- **`services/internal/db/migrations/`** — 206 migration pairs (001–276 sparse numbering)
+- **`deploy/`** — K8s manifests, Helm, bare-metal provisioner, HAProxy edge, runbooks, drills
+- **`tests/`** — spec harness (`tests/spec`), soak (`tests/soak`), load (`tests/load`), chaos, integration, e2e
+
+## Validation state
+
+| Suite | Result |
+|---|---|
+| Spec checkpoints | 542 bound / 0 pending stubs — every extracted checkpoint has a registered implementation |
+| §24 traceability | 419/419 criteria mapped, 0 defects |
+| CI pipeline | ✅ First fully-green hosted pipeline 2026-10-01 (commits `2cd4ff8`, `7b1f1f4`): 10/10 CI + 5/5 security jobs |
+| Checklist rows | 1,144 ticked / 4 open umbrella rows (all env-bound) + ~48 annotated open DoD rows (env-bound) |
+
+## Open gates — all environment-bound
+
+The remaining unchecked items cannot be discharged by code — they need infrastructure:
+
+| Gate | Needs | Unblocks |
+|---|---|---|
+| **72h soak @ 50k/s** (Phase-02.5) | Dedicated benchmark host — current host ceiling ~15k/s measured | Phase-02.5 sign-off rows; Phase-08 50k×1h rows |
+| **75k/s × 4h staging gate** (Phase-08.5) | Provisioned staging cluster; artifact contract `staging-report.json` defined (checker armed) | Phase-8.5 → 9 gate |
+| Multi-region DR legs | Second region | Phase-09 DR rows |
+| Live third-party accounts | PagerDuty, SES/Twilio/FCM, banking rails (SEPA/FedNow/CHAPS/TARGET2) | Alert-delivery, notification-channel, live-settlement rows |
+| Ops windows | Sustained uptime measurement, annual BCP exercise, PTP hardware | SLA/BCP/clock rows |
+
+## Honesty model
+
+Open items are **annotated, not hidden**: every unchecked row carries a reason and evidence of what *is* proven (bounded-run measurements, artifact-gated checkers, drill scripts). Artifact-gated spec checkpoints return `pending` until a qualifying recorded run exists — a measured violation would `fail`, never silently pass.
+
+## Recent milestones
+
+- **2026-10-01** — first fully-green hosted CI pipeline (verified twice); artifact-gated checker for the staging gate → 0 pending stubs
+- **2026-09-30** — PD egress drill PASS vs real alertmanager; Grafana live drill PASS
+- **2026-09-28** — 8h soak @15k/s: 303.7M WAL entries, 0 seq gaps, 0 dup trades; exposed & fixed two real defects (silent snapshot-serialize starvation `481d3cf`; non-repeatable `--burst-at`)
+- **2026-09-27** — bootstrap: toolchain, dev infra stack, Phase-01 landed
