@@ -15,6 +15,15 @@
 - [Advanced Trading](User-Manual-Advanced-Trading)
 - [Reports & Support](User-Manual-Reports)
 
+**Operations Manual (DevOps)**
+- [Ops Manual Home](Ops-Manual)
+- [Operating Model](Ops-Manual-Operating-Model)
+- [Deployments](Ops-Manual-Deployments)
+- [Monitoring & Alerts](Ops-Manual-Monitoring)
+- [Incident Response](Ops-Manual-Incidents)
+- [Disaster Recovery](Ops-Manual-DR)
+- [Scheduled Operations](Ops-Manual-Scheduled-Ops)
+
 **Architecture**
 - [Architecture](Architecture)
 - [Technology Stack](Technology-Stack)

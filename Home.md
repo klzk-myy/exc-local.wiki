@@ -34,6 +34,15 @@ A **Tier-1 institutional Foreign Exchange (FX) exchange**: spot, forwards, swaps
 - [Advanced Trading](User-Manual-Advanced-Trading) — algos, brackets, grid bots, copy trading, API/FIX
 - [Reports & Support](User-Manual-Reports) — statements, tax, solvency proof, tickets
 
+**Operations Manual** (for DevOps / SRE)
+- [Ops Manual](Ops-Manual) — manual home, golden rules, asset map
+- [Operating Model](Ops-Manual-Operating-Model) — 24 daemons, 6-stage bootstrap, watchdog tiers, degradation modes
+- [Deployments](Ops-Manual-Deployments) — blue-green + canary, rollback, shard swap, migrations
+- [Monitoring & Alerts](Ops-Manual-Monitoring) — dual alert paths, SLOs/burn rates, runbook contract
+- [Incident Response](Ops-Manual-Incidents) — P0–P3, escalation matrix, war room, post-mortems
+- [Disaster Recovery](Ops-Manual-DR) — multi-region, RPO/RTO, failover, drill program
+- [Scheduled Operations](Ops-Manual-Scheduled-Ops) — crons, backups, secret rotation, retention, capacity
+
 **Systems**
 - [Matching Engine](Matching-Engine) — C++ core, order book, WAL, recovery
 - [IPC and Data Flow](IPC-and-Data-Flow) — Aeron, JetStream, order lifecycle
