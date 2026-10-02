@@ -22,6 +22,14 @@ All endpoints registered centrally (Task 5.3.7) — even those implemented by la
 
 API keys: IP allowlists (IPv4/IPv6/CIDR), concurrent session limits, scoped permissions.
 
+Login (`POST /api/v1/auth/login`) returns a `roles` hint with the caller's
+live §8.2 bindings (e.g. `["Super Admin"]`) — the admin console reads it to
+unlock navigation. Sessions minted before 2026-10-02 carry no hint and must
+re-login. Server-side authorization always re-checks live bindings, so the
+hint is UX-only. If every login fails `AUTH_INTERNAL` (*no active signing key
+configured*), the gateway booted without `EXC_JWT_HS256_KEY_B64` — start it
+through `dev_stack.sh` (which sources `dev.env`), never bare compose.
+
 ## Idempotency
 
 Account-scoped keys — `idem:{account_id}:{key}` in Redis, composite `(account_id, idempotency_key)` unique in PostgreSQL. A `23505` conflict **replays the cached response**, never HTTP 500. HMAC-signed requests + 30s replay window at the edge.

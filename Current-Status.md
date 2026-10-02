@@ -1,6 +1,6 @@
 # Current Status
 
-*As of 2026-10-01. Ground truth: [`CHANGELOG.md`](https://github.com/klzk-myy/exc-local/blob/master/CHANGELOG.md) (append-only execution log).*
+*As of 2026-10-02. Ground truth: [`CHANGELOG.md`](https://github.com/klzk-myy/exc-local/blob/master/CHANGELOG.md) (append-only execution log).*
 
 ## Implementation state
 
@@ -9,18 +9,29 @@ All **30 phases** (24 core + 6 buffer) are implemented. The repository contains:
 - **`core/`** — C++17/20 matching engine: order book, WAL, snapshots, Aeron IPC, ModeManager, leader election, recovery ladder
 - **`services/`** — Go 1.23 microservices: gateway, marketdata, oracle, risk, fix, compliance, wal-recovery, tools
 - **`frontend/`** — React 18 + TypeScript trading UI (Vite, Playwright e2e)
-- **`services/internal/db/migrations/`** — 206 migration pairs (001–276 sparse numbering)
-- **`deploy/`** — K8s manifests, Helm, bare-metal provisioner, HAProxy edge, runbooks, drills
+- **`services/internal/db/migrations/`** — 215 migration files on disk (001–281 sparse numbering)
+- **`deploy/`** — K8s manifests, Helm, bare-metal provisioner, HAProxy edge, runbooks, drills — plus the 2026-10-02 docker tier: 4 images (`Dockerfile.{engine,go,aeron,frontend}`), `docker-compose.app.yml` (16 services), `dev_stack.sh` docker mode
 - **`tests/`** — spec harness (`tests/spec`), soak (`tests/soak`), load (`tests/load`), chaos, integration, e2e
 
 ## Validation state
 
 | Suite | Result |
 |---|---|
-| Spec checkpoints | 542 bound / 0 pending stubs — every extracted checkpoint has a registered implementation |
+| Spec checkpoints | 543 bound / 0 pending stubs — every extracted checkpoint has a registered implementation |
 | §24 traceability | 419/419 criteria mapped, 0 defects |
 | CI pipeline | ✅ First fully-green hosted pipeline 2026-10-01 (commits `2cd4ff8`, `7b1f1f4`): 10/10 CI + 5/5 security jobs |
 | Checklist rows | 1,144 ticked / 4 open umbrella rows (all env-bound) + ~48 annotated open DoD rows (env-bound) |
+
+## Recent landings (2026-10-02)
+
+- **Full-project dockerization, live and verified** — 4 images built, 16/16
+  app services healthy, gateway REST + UI + watchdog metrics smoke-tested.
+  See [Operations and Deployment](Operations-and-Deployment#local-single-host-boot--dockerized-full-stack).
+- **Login now carries `roles`** — the backend attaches live §8.2 bindings
+  to the login response, unlocking the admin console (re-login required
+  for sessions minted before the fix).
+- **Trader UI moved to a left sidebar** (section-grouped nav, status pinned
+  at the bottom) — same routes, same labels.
 
 ## Open gates — all environment-bound
 

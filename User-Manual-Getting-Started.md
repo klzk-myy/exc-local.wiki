@@ -14,6 +14,12 @@
 Registration can also produce a **demo account** (simulated funds, `DEMO`
 label) — see [User Manual](User-Manual#demo-environment).
 
+The app navigates via a **left sidebar** (section-grouped: Trade, Funding,
+Reports, Admin …) with market status and connection state pinned at the
+bottom. Staff consoles under **Admin** unlock only for sessions carrying a
+§8.2 role — the role is attached at login, so after being granted access
+**log out and back in**.
+
 ## 2. Verify your identity (KYC)
 
 The exchange is a regulated venue: trading and withdrawal limits depend on your
