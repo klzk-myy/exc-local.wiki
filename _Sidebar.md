@@ -4,6 +4,7 @@
 - [Home](Home)
 - [Project Overview](Project-Overview)
 - [Current Status](Current-Status)
+- [FAQ — Deployment](FAQ)
 - [Glossary](Glossary)
 
 **User Manual**

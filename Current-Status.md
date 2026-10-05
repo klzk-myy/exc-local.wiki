@@ -4,12 +4,12 @@
 
 ## Implementation state
 
-All **30 phases** (24 core + 6 buffer) are implemented. The repository contains:
+All **31 phases** (24 core + 7 buffer) are implemented. The repository contains:
 
 - **`core/`** — C++17/20 matching engine: order book, WAL, snapshots, Aeron IPC, ModeManager, leader election, recovery ladder
 - **`services/`** — Go 1.23 microservices: gateway, marketdata, oracle, risk, fix, compliance, wal-recovery, tools
 - **`frontend/`** — React 18 + TypeScript trading UI (Vite, Playwright e2e)
-- **`services/internal/db/migrations/`** — 215 migration files on disk (001–281 sparse numbering)
+- **`services/internal/db/migrations/`** — 216 migration pairs on disk (001–285 sparse numbering)
 - **`deploy/`** — K8s manifests, Helm, bare-metal provisioner, HAProxy edge, runbooks, drills — plus the 2026-10-02 docker tier: 4 images (`Dockerfile.{engine,go,aeron,frontend}`), `docker-compose.app.yml` (16 services), `dev_stack.sh` docker mode
 - **`tests/`** — spec harness (`tests/spec`), soak (`tests/soak`), load (`tests/load`), chaos, integration, e2e
 
@@ -17,7 +17,7 @@ All **30 phases** (24 core + 6 buffer) are implemented. The repository contains:
 
 | Suite | Result |
 |---|---|
-| Spec checkpoints | 543 bound / 0 pending stubs — every extracted checkpoint has a registered implementation |
+| Spec checkpoints | 569 bound / 0 pending stubs — every extracted checkpoint has a registered implementation |
 | §24 traceability | 419/419 criteria mapped, 0 defects |
 | CI pipeline | ✅ First fully-green hosted pipeline 2026-10-01 (commits `2cd4ff8`, `7b1f1f4`): 10/10 CI + 5/5 security jobs |
 | Checklist rows | 1,144 ticked / 4 open umbrella rows (all env-bound) + ~48 annotated open DoD rows (env-bound) |

@@ -8,15 +8,17 @@ A **Tier-1 institutional Foreign Exchange (FX) exchange**: spot, forwards, swaps
 
 | Dimension | State |
 |---|---|
-| Phases | 30 planned (24 core + 6 buffer) — **all implemented** |
+| Phases | 31 planned (24 core + 7 buffer) — **all implemented** |
 | Code | C++17/20 core · Go 1.23 services · React 18 frontend |
-| Spec checkpoints | 542 checkpoints across 479 tasks — **all bound** (0 pending stubs) |
+| Spec checkpoints | 569 checkpoints across 506 tasks — **all bound** (0 pending stubs) |
 | §24 acceptance criteria | 419 criteria, 100% mapped in traceability matrix |
-| Migrations | 206 PostgreSQL migration pairs |
+| Migrations | 216 PostgreSQL migration pairs |
 | CI | Fully green hosted pipeline (10/10 CI + 5/5 security jobs) |
 | Open items | 4 env-bound gates: 72h soak @50k/s (needs benchmark host), 75k/s×4h staging (needs staging cluster) |
 
 ## Navigation
+
+**New here? → [FAQ: Deploying in Every Environment](FAQ)** — dev Docker, host mode, staging, production bare-metal+K8s, DR.
 
 **Fundamentals**
 - [Project Overview](Project-Overview) — domain, scope, non-goals
