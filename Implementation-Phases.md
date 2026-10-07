@@ -1,6 +1,6 @@
 # Implementation Phases
 
-30 phases = **24 core + 6 buffer** (buffer phases are non-negotiable hard gates). Phase docs: [`docs/Phase-*.md`](https://github.com/klzk-myy/exc-local/tree/master/docs). Every task ends tied to `## N.7` acceptance-criteria rows; every phase gate is a hard stop.
+31 phases = **24 core + 7 buffer** (buffer phases are non-negotiable hard gates). Phase docs: [`docs/Phase-*.md`](https://github.com/klzk-myy/exc-local/tree/master/docs). Every task ends tied to `## N.7` acceptance-criteria rows; every phase gate is a hard stop.
 
 ## Core phases
 
@@ -41,6 +41,7 @@
 | 08.5 | Pre-Production Load Test | **75k/s × 4h**, 10k WS, replica lag <2s, mid-run drill |
 | 13.5 | Security & Compliance Audit | Pen test 0 Critical/<3 High, PII audit, tabletops |
 | 19.5 | Price Oracle & Mark Price | ≥2 feeds, 5s staleness, stale-price fallback |
+| 10.5 | Console & Surface Completion | 27 tasks: all admin/ops consoles + self-service completion + route-coverage CI gate |
 
 ## Change protocol (docs-as-code)
 

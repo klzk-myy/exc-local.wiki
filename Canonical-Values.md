@@ -60,8 +60,8 @@ If a conflicting value appears anywhere in the repo, **these win**; the conflict
 | Metric | Value |
 |---|---|
 | §24 acceptance criteria | **419** |
-| Phase tasks | **479** across 30 plans |
-| Spec checkpoints | **543** raw grep / 542 extracted |
+| Phase tasks | **506** across 31 plans |
+| Spec checkpoints | **569** extracted, all bound |
 | AC rows | 1,079 (976 core + 103 buffer) |
-| Emitted error codes | **235** (202 §23 rows + matrix/local) |
-| Migrations | **206** `.up.sql` files |
+| Emitted error codes | **295** registered (207 §23 rows + 88 local/matrix-resident) |
+| Migrations | **216** `.up.sql` files |

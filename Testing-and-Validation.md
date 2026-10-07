@@ -4,7 +4,7 @@
 
 ## Spec-checkpoint harness (`tests/spec`)
 
-Every phase task's SDD `Spec checkpoint:` line is extracted into a deterministic corpus — **542 checkpoints across 479 tasks**, sharded by `fnv1a32(id) % 4` (~117/131/140/154). Each checkpoint gets a registered Go checker; CI runs 4 shards under a 20-min cap.
+Every phase task's SDD `Spec checkpoint:` line is extracted into a deterministic corpus — **569 checkpoints across 506 tasks**, sharded by `fnv1a32(id) % 4`. Each checkpoint gets a registered Go checker; CI runs 4 shards under a 20-min cap.
 
 **Status semantics:**
 
@@ -53,3 +53,5 @@ All **419 acceptance criteria** carry unique Stable Test Contract IDs and map to
 - errblast live: 6k invalid orders vs real gateway+oracle — 0 5xx, 0 timeouts
 - PD egress drill: real Alertmanager + recording mock — full route verified
 - Grafana live drill: 5 dashboards provisioned + live scrape verified
+- Restart-safety hardening (2026-10-07): engine per-boot counters (trade_id, emit_seq, pub_seq) now seed from the recovered WAL tail; settlement dedup verifies stored raw_frame content and fails closed on divergent collisions (TRADE_ID_COLLISION). Surfaced by the headed e2e suite — fills post-restart settled silently-incomplete; now verified end-to-end (fill commits trade_id ≥ wal_tail, ledger leg posts)
+- Headed Playwright e2e (2026-10-07): 11/11 green incl. admin/ops console traversal (admin.spec.ts covers all 19 role-gated routes; session-credential 403s on venue-side `admin` scope are asserted as designed defence-in-depth)

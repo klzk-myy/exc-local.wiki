@@ -4,7 +4,7 @@ A **Tier-1 institutional Foreign Exchange (FX) exchange**: spot, forwards, swaps
 
 **Repository:** [klzk-myy/exc-local](https://github.com/klzk-myy/exc-local)
 
-## Status at a glance (2026-10-01)
+## Status at a glance (2026-10-07)
 
 | Dimension | State |
 |---|---|
@@ -13,7 +13,7 @@ A **Tier-1 institutional Foreign Exchange (FX) exchange**: spot, forwards, swaps
 | Spec checkpoints | 569 checkpoints across 506 tasks — **all bound** (0 pending stubs) |
 | §24 acceptance criteria | 419 criteria, 100% mapped in traceability matrix |
 | Migrations | 216 PostgreSQL migration pairs |
-| CI | Fully green hosted pipeline (10/10 CI + 5/5 security jobs) |
+| CI | Fully green hosted pipeline (12/12 CI + 5/5 security jobs) |
 | Open items | 4 env-bound gates: 72h soak @50k/s (needs benchmark host), 75k/s×4h staging (needs staging cluster) |
 
 ## Navigation
@@ -65,5 +65,5 @@ A **Tier-1 institutional Foreign Exchange (FX) exchange**: spot, forwards, swaps
 
 **Process**
 - [Testing and Validation](Testing-and-Validation) — spec harness, soak, chaos, gates
-- [Implementation Phases](Implementation-Phases) — the 30-phase plan
+- [Implementation Phases](Implementation-Phases) — the 31-phase plan
 - [Glossary](Glossary) — FX and platform terminology
